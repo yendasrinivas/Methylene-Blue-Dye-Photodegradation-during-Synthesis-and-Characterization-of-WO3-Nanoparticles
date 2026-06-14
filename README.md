@@ -1,164 +1,180 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/materialsproject/pymatgen/raw/main/docs/assets/pymatgen-white.svg">
-    <img alt="Logo" src="https://github.com/materialsproject/pymatgen/raw/main/docs/assets/pymatgen.svg"
-height="70">
-  </picture>
-</h1>
+# PyMKS Overview
 
-<h4 align="center">
+<a href="https://travis-ci.org/materialsinnovation/pymks" target="_blank">
+<img src="https://api.travis-ci.org/materialsinnovation/pymks.svg"
+alt="Travis CI">
+</a>
+<a href="https://github.com/materialsinnovation/pymks/blob/master/LICENSE.md">
+<img src="https://img.shields.io/badge/license-mit-blue.svg" alt="License" height="18">
+</a>
+<a href="http://pymks.readthedocs.io/">
+<img src="https://readthedocs.org/projects/pymks/badge/?version=latest" alt="Documentation Status" height="18">
+</a>
+<a href="https://pypi.python.org/pypi/pymks">
+<img src="https://badge.fury.io/py/pymks.svg" alt="PyPI version" height="18">
+</a>
+<a href="https://circleci.com/gh/materialsinnovation/pymks">
+<img src="https://circleci.com/gh/materialsinnovation/pymks.svg?style=shield" alt="Circle CI" height="18">
+</a>
 
-[![CI Status](https://github.com/materialsproject/pymatgen/actions/workflows/test.yml/badge.svg)](https://github.com/materialsproject/pymatgen/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/materialsproject/pymatgen/branch/main/graph/badge.svg?token=XC47Un1LV2)](https://codecov.io/gh/materialsproject/pymatgen)
-[![PyPI Downloads](https://img.shields.io/pypi/dm/pymatgen?logo=pypi&logoColor=white&color=blue&label=PyPI)](https://pypi.org/project/pymatgen)
-[![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/pymatgen?logo=condaforge&color=blue&label=Conda)](https://anaconda.org/conda-forge/pymatgen)
-[![Paper](https://img.shields.io/badge/J.ComMatSci-2012.10.028-blue?logo=elsevier&logoColor=white)](https://doi.org/10.1016/j.commatsci.2012.10.028)
+PyMKS is an open source, Pythonic implementation of the methodologies
+developed under the aegis of Materials Knowledge System (MKS) to build
+salient process-structure-property linkages for materials science
+applications.  PyMKS provides for efficient tools for obtaining a
+digital, uniform grid representation of a materials internal structure
+in terms of its local states, and computing hierarchical descriptors
+of the structure that can be used to build efficient machine learning
+based mappings to the relevant response space.
 
-</h4>
+The various materials data analytics workflows developed under the MKS
+paradigm confirm to the data transformation pipeline architecture
+typical to most Data Science workflows. The workflows can be boiled
+down to a data preprocessing step, followed by a feature generation
+step (fingerprinting), and a model construction step (including hyper
+parameter optimization). PyMKS, written in a functional programming
+style and supporting distributed computation (multi-core,
+multi-threaded, cluster), provides modular functionalities to address
+each of these data transformation steps, while maximally leveraging
+the capabilities of the underlying computing environment.
 
-Pymatgen (Python Materials Genomics) is a robust, open-source Python
-library for materials analysis.
+PyMKS consists of tools to compute 2-point statistics, tools for both homogenization
+and localization linkages, and tools for discretizing the microstructure. In addition,
+PyMKS has modules for generating synthetic data sets using conventional numerical
+simulations.
 
-> [!IMPORTANT]
-> The core data objects (`Element`, `Site`, `Molecule`, `Structure`, `Composition`, `Lattice`) and
-> file I/O for major electronic structure codes now live in the lean [`pymatgen-core`] package.
-> Installing `pymatgen` automatically pulls in `pymatgen-core` and adds the higher-level
-> analyses, applications and external integrations described below. If you only need the core
-> objects and I/O, depend on `pymatgen-core` directly for a much lighter install.
+To learn about PyMKS start with the [PyMKS examples][EXAMPLES], especially the
+[introductory example](notebooks/intro.ipynb). To learn more about the
+methods consult the [technical overview](notebooks/tech_overview.ipynb)
+for an introduction.
 
-[`pymatgen-core`]: https://github.com/materialsproject/pymatgen-core
+The two principle objects that PyMKS provides are the
+[TwoPointCorrelation][TwoPointCorrelation]
+transformer and the
+[LocalizationRegressor][LocalizationRegressor]
+which provide the homogenization and localization functionality. The
+objects provided by PyMKS all work as either transformers or
+regressors in a Scikit-Learn pipeline and use both Numpy and Dask
+arrays for out-of-memory, distributed or parallel computations. The
+out-of-memory computations are still in an experimental stage as of
+version 0.4 and some issues still need to be resolved.
 
-These are some of the main features provided by this package on top of `pymatgen-core`:
+This effort has been supported with grants from NIST and the Vannevar Bush Fellowship to Professor Kalidindi at Georgia Tech.
 
-1. The full set of core classes from [`pymatgen-core`] (`Element`, `Site`, `Molecule`, `Structure`,
-   `Composition`, `Lattice`) re-exported under the familiar `pymatgen.core` namespace, plus
-   extensive input/output for [VASP](https://www.vasp.at/),
-   [ABINIT](https://abinit.github.io/abinit_web/),
-   [CIF](https://wikipedia.org/wiki/Crystallographic_Information_File),
-   [Gaussian](https://gaussian.com),
-   [XYZ](https://wikipedia.org/wiki/XYZ_file_format) and many other file formats.
-2. Powerful analysis tools (`pymatgen.analysis`), including generation of phase diagrams,
-   Pourbaix diagrams, reaction analysis, local environments, surfaces, interfaces, defects,
-   magnetism, piezoelectricity, elasticity and much more.
-3. Electronic structure analyses, such as density of states and band structure.
-4. Entry/thermo data objects (`pymatgen.entries`) for thermodynamic and reaction calculations.
-5. External integrations (`pymatgen.ext`), including the [Materials Project] REST API and
-   other materials databases.
-6. End-user applications and a command-line interface (`pymatgen.apps`, `pymatgen.cli`).
 
-Pymatgen is free to use. However, we also welcome your help to improve this library by making your contributions. These contributions can be in the form of additional tools or modules you develop, or feature requests and bug reports. The following are resources for `pymatgen`:
 
-- [Official documentation][`pymatgen` docs]
-- Bug reports or feature requests: Please submit a [GitHub issue].
-- Code contributions via [pull request] are welcome.
-- For questions that are not bugs or feature requests, please use the `pymatgen` [MatSci forum](https://matsci.org/pymatgen) or open a [GitHub discussion].
-- [`matgenb`](https://github.com/materialsvirtuallab/matgenb#introduction) provides some example Jupyter notebooks that demonstrate how to use `pymatgen` functionality.
+## Feedback
 
-[pull request]: https://github.com/materialsproject/pymatgen/pulls
-[github issue]: https://github.com/materialsproject/pymatgen/issues
-[github discussion]: https://github.com/materialsproject/pymatgen/discussions
-
-## Why use `pymatgen`?
-
-1. **It is (fairly) robust.** Pymatgen is used by thousands of researchers and is the analysis code powering the
-   [Materials Project]. The analysis it produces survives rigorous scrutiny every single day. Bugs tend to be found
-   and corrected quickly. Pymatgen also uses Github Actions for continuous integration, which ensures that every
-   new code passes a comprehensive suite of unit tests.
-2. **It is well documented.** A fairly comprehensive documentation has been written to help you get to grips with
-   it quickly.
-3. **It is open.** You are free to use and contribute to `pymatgen`. It also means that `pymatgen` is continuously
-   being improved. We will attribute any code you contribute to any publication you specify. Contributing to
-   `pymatgen` means your research becomes more visible, which translates to greater impact.
-4. **It is fast.** Many of the core numerical methods in `pymatgen` have been optimized by vectorizing in
-   `numpy`/`scipy`. This means that coordinate manipulations are fast. Pymatgen also comes with a complete system
-   for handling periodic boundary conditions.
-5. **It will be around.** Pymatgen is not a pet research project. It is used in the well-established Materials
-   Project. It is also actively being developed and maintained by the [Materialyze] Lab, the ABINIT group and
-   many other research groups.
-6. **A growing ecosystem of developers and add-ons**. Pymatgen has contributions from materials scientists all over
-   the world. We also now have an architecture to support add-ons that expand `pymatgen`'s functionality even
-   further. Check out the [contributing page](https://pymatgen.org/contributing) and [add-ons page](https://pymatgen.org/addons) for details and examples.
+Please submit questions and issues on the [GitHub issue
+tracker](https://github.com/materialsinnovation/pymks/issues).
 
 ## Installation
 
-The version at the Python Package Index [PyPI] is always the latest stable release that is relatively bug-free and can be installed via `pip`:
+### Conda
 
-[pypi]: https://pypi.org/project/pymatgen
+To install using [Conda][conda],
 
-```sh
-pip install pymatgen
-```
+    $ conda install -c conda-forge pymks
 
-This installs both `pymatgen` (analyses, applications and external integrations) and
-[`pymatgen-core`] (core data objects and file I/O). For a minimal install with just the core
-objects and I/O, depend on `pymatgen-core` instead:
+To create a development environment clone this repository and run
 
-```sh
-pip install pymatgen-core
-```
+    $ conda env create -f environment.yml
+    $ conda activate pymks
+    $ python setup.py develop
 
-Some extra functionality (e.g., generation of POTCARs) does require additional setup (see the [`pymatgen` docs]).
+in the base directory.
 
-## Change Log
+### Pip
 
-See [GitHub releases](https://github.com/materialsproject/pymatgen/releases), [`docs/CHANGES.md`](docs/CHANGES.md) or [commit history](https://github.com/materialsproject/pymatgen/commits/main) in increasing order of details.
+Install a minimal version of PyMKS with
 
-## Using pymatgen
+    $ pip install pymks
 
-Please refer to the official [`pymatgen` docs] for tutorials and examples. Dr Anubhav Jain (@computron) has also created
-a series of [tutorials](https://github.com/computron/pymatgen_tutorials) and [YouTube videos](https://www.youtube.com/playlist?list=PL7gkuUui8u7_M47KrV4tS4pLwhe7mDAjT), which is a good resource, especially for beginners.
+This is enough to run the tests, but not the examples. Some optional
+packages are not available via Pip. To create a development
+environment clone this repository and run
 
-## How to cite pymatgen
+    $ pip install .
 
-If you use `pymatgen` in your research, please consider citing the following [work](https://doi.org/10.1016/j.commatsci.2012.10.028):
+in the base directory.
 
-```txt
-Shyue Ping Ong, William Davidson Richards, Anubhav Jain, Geoffroy Hautier, Michael Kocher, Shreyas Cholia, Dan
-Gunter, Vincent Chevrier, Kristin A. Persson, Gerbrand Ceder. Python Materials Genomics (pymatgen): A Robust,
-Open-Source Python Library for Materials Analysis. Computational Materials Science, 2013, 68, 314-319.
-doi:10.1016/j.commatsci.2012.10.028
-```
+### Nix
 
-In addition, some of `pymatgen`'s functionality is based on scientific advances/principles developed by the
-computational materials scientists in our team. Please refer to the [`pymatgen` docs] on how to cite them.
+Follow the [Nix installation
+guide](https://nixos.org/nix/manual/#chap-quick-start) and then run
 
-## License
+    $ export NIX_VERSION=21.05
+    $ export PYMKS_VERSION=0.4.1
+    $ nix-shell \
+        -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/${NIX_VERSION}.tar.gz \
+        -I pymks=https://github.com/materialsinnovation/pymks/archive/refs/tags/v${PYMKS_VERSION}.tar.gz \
+        -E 'with (import <nixpkgs> {}); mkShell { buildInputs = [ (python3Packages.callPackage <pymks> { graspi = null; }) ]; }'
 
-Pymatgen is released under the MIT License. The terms of the license are as follows:
+to drop into a shell with PyMKS and all its requirements available. To
+create a development environment with Nix clone this repository and
+run
 
-```txt
-The MIT License (MIT) Copyright (c) 2011-2012 MIT & LBNL
+    $ nix-shell
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
-rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to the following conditions:
+in the base directory.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of
-the Software.
+### Docker
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
-THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-```
+PyMKS has a docker image avilable via
+[docker.io](https://hub.docker.com/repository/docker/wd15/pymks). Assuming
+that you have a working version of Docker, use
 
-## About the Pymatgen Development Team
+    $ docker pull docker.io/wd15/pymks
+    $ docker run -i -t -p 8888:8888 wd15/fipy:latest
+    # jupyter notebook --ip 0.0.0.0 --no-browser
 
-Shyue Ping Ong (@shyuep) of the [Materialyze] Lab started Pymatgen in 2011 and is still the project lead.
+The PyMKS example notebooks are available inside the image after
+opening the Jupyter notebook from http://127.0.0.1:8888. See
+[DOCKER.md](./DOCKER.md) for more details.
 
-The [`pymatgen` development team] is the set of all contributors to the `pymatgen` project, including all subprojects.
+## Optional Packages
 
-## Our Copyright Policy
+Packages that are optional when using PyMKS.
 
-Pymatgen uses a shared copyright model. Each contributor maintains copyright over their contributions to `pymatgen`.
-But, it is important to note that these contributions are typically only changes to the repositories. Thus, the
-`pymatgen` source code, in its entirety is not the copyright of any single person or institution. Instead, it is the
-collective copyright of the entire [`pymatgen` Development Team]. If individual contributors want to maintain a
-record of what changes/contributions they have specific copyright on, they should indicate their copyright in the
-commit message of the change, when they commit the change to one of the `pymatgen` repositories.
+### Sfepy
 
-[`pymatgen` docs]: https://pymatgen.org
-[materials project]: https://materialsproject.org
-[`pymatgen` development team]: https://pymatgen.org/team
-[materialyze]: https://materialyze.ai
+[Sfepy](http://sfepy.org/doc-devel/index.html) is a python based
+finite element solver. It's useful for generating data for PyMKS to
+use for machine learning tasks. It's used in quite a few tests, but it
+isn't strictly necessary to use PyMKS.  Sfepy will automatically
+install when using Nix or Conda, but not when using Pip. See the
+[Sfepy installation
+instructions](http://sfepy.org/doc-devel/installation.html) to install
+in your environment.
+
+### GraSPI
+
+GraSPI is a C++ library with a Python interface for creating materials
+descriptors using graph theory. See the [API documentation][GRAPH]
+for more details. Currently, only the Nix installation builds with
+GraSPI by default To switch off GraSPI when using Nix use,
+
+    $ nix-shell --arg withGraspi false
+
+## Testing
+
+To test a PyMKS installation use
+
+    $ python -c "import pymks; pymks.test()"
+
+## Citing
+
+Please cite the following if you happen to use PyMKS for a
+publication.
+
+ - Brough, D.B., Wheeler, D. & Kalidindi, S.R. Materials Knowledge
+   Systems in Python—a Data Science Framework for Accelerated
+   Development of Hierarchical Materials. Integr Mater Manuf Innov 6,
+   36–53 (2017). https://doi.org/10.1007/s40192-017-0089-0
+   
+
+[conda]: https://docs.conda.io/en/latest/
+[EXAMPLES]: https://pymks.readthedocs.io/en/stable/EXAMPLES.html
+[TwoPointCorrelation]: http://pymks.readthedocs.io/en/stable/API.html#pymks.TwoPointCorrelation
+[LocalizationRegressor]: http://pymks.readthedocs.io/en/stable/API.html#pymks.LocalizationRegressor
+[GRAPH]: http://pymks.readthedocs.io/en/stable/API.html#pymks.graph_descriptors
+
