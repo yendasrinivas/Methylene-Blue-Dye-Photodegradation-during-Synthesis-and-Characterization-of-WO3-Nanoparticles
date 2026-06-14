@@ -1,4 +1,4 @@
-# PyMKS Overview
+# Methylene Blue Dye Photodegradation during Synthesis and Characterization of WO3 Nanoparticles
 
 <a href="https://travis-ci.org/materialsinnovation/pymks" target="_blank">
 <img src="https://api.travis-ci.org/materialsinnovation/pymks.svg"
